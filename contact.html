@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact Sparrow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900 antialiased">
+  <header class="bg-white shadow-sm fixed w-full z-20">
+    <div class="max-w-3xl mx-auto flex items-center justify-between p-4">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="./sparrow.jpg" alt="Sparrow Logo" class="h-10 w-auto rounded-sm"/>
+        <span class="font-semibold text-lg text-slate-800">Sparrow</span>
+      </a>
+      <nav class="sm:flex hidden items-center gap-4">
+        <a href="index.html" class="text-sm font-medium text-slate-700 hover:text-blue-600">Home</a>
+        <a href="product.html" class="text-sm font-medium text-slate-700 hover:text-blue-600">Product</a>
+        <a href="about.html" class="text-sm font-medium text-slate-700 hover:text-blue-600">About</a>
+        <a href="contact.html" class="text-sm font-medium text-blue-600">Contact</a>
+      </nav>
+      <button id="menuBtn4" class="sm:hidden p-2 rounded-md" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="#374151" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+    <div id="mobileMenu4" class="sm:hidden bg-white border-t hidden">
+      <div class="max-w-3xl mx-auto flex flex-col p-4 gap-2">
+        <a href="index.html" class="py-2">Home</a>
+        <a href="product.html" class="py-2">Product</a>
+        <a href="about.html" class="py-2">About</a>
+        <a href="contact.html" class="py-2">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-28 max-w-3xl mx-auto px-5">
+    <section class="bg-white rounded-xl p-5 shadow">
+      <h1 class="text-2xl font-bold">Contact</h1>
+      <p class="mt-2 text-slate-600">Want to talk partnerships, bank integrations, or product feedback? Leave a message and we’ll get back to you.</p>
+
+      <form id="contactForm" class="mt-4 grid gap-3">
+        <input type="text" id="name" placeholder="Your name" required class="p-3 border rounded" />
+        <input type="email" id="email" placeholder="Email" required class="p-3 border rounded" />
+        <input type="text" id="subject" placeholder="Subject" class="p-3 border rounded" />
+        <textarea id="message" rows="4" placeholder="Message" class="p-3 border rounded"></textarea>
+        <div class="flex items-center gap-3">
+          <button type="submit" class="px-4 py-2 rounded bg-blue-600 text-white">Send message</button>
+          <button id="dummy" type="button" class="px-4 py-2 rounded border">Call support</button>
+        </div>
+        <p id="status" class="text-sm text-slate-600"></p>
+      </form>
+    </section>
+
+    <section class="mt-6 bg-white rounded-xl p-4 shadow">
+      <h2 class="font-semibold">FAQ</h2>
+      <details class="mt-2">
+        <summary class="cursor-pointer font-medium">Is Sparrow a bank?</summary>
+        <p class="mt-2 text-slate-600">No. Sparrow partners with licensed banks to issue cards while Sparrow provides the app, controls and product design.</p>
+      </details>
+      <details class="mt-2">
+        <summary class="cursor-pointer font-medium">How can parents block categories?</summary>
+        <p class="mt-2 text-slate-600">Parents select categories (e.g., gaming centers, alcohol) in the app. Sparrow enforces category-based blocking via merchant data and partner integrations.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="mt-8 border-t bg-white">
+    <div class="max-w-3xl mx-auto p-5 text-sm text-slate-600 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <img src="./sparrow.jpg" alt="Sparrow Logo" class="h-8 w-auto rounded-sm"/>
+        <span class="font-medium">Sparrow</span>
+      </div>
+      <div>© <span id="year4"></span> Sparrow</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('menuBtn4').addEventListener('click', ()=> {
+      document.getElementById('mobileMenu4').classList.toggle('hidden');
+    });
+    document.getElementById('year4').textContent = new Date().getFullYear();
+
+    // simple form UX (no backend)
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const status = document.getElementById('status');
+      status.textContent = 'Sending... (demo) — save this message somewhere and email when you have a real inbox.';
+      setTimeout(()=> {
+        status.textContent = 'Thanks! Message noted (demo).';
+        this.reset();
+      }, 800);
+    });
+  </script>
+</body>
+</html>

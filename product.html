@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sparrow — Product</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-900 antialiased">
+  <!-- Header (same structure) -->
+  <header class="bg-white shadow-sm fixed w-full z-20">
+    <div class="max-w-3xl mx-auto flex items-center justify-between p-4">
+      <a href="index.html" class="flex items-center gap-3">
+        <img src="./sparrow.jpg" alt="Sparrow Logo" class="h-10 w-auto rounded-sm"/>
+        <span class="font-semibold text-lg text-slate-800">Sparrow</span>
+      </a>
+      <nav class="sm:flex hidden items-center gap-4">
+        <a href="index.html" class="text-sm font-medium text-slate-700 hover:text-blue-600">Home</a>
+        <a href="product.html" class="text-sm font-medium text-blue-600">Product</a>
+        <a href="about.html" class="text-sm font-medium text-slate-700 hover:text-blue-600">About</a>
+        <a href="contact.html" class="text-sm font-medium text-slate-700 hover:text-blue-600">Contact</a>
+      </nav>
+      <button id="menuBtn2" class="sm:hidden p-2 rounded-md" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="#374151" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div id="mobileMenu2" class="sm:hidden bg-white border-t hidden">
+      <div class="max-w-3xl mx-auto flex flex-col p-4 gap-2">
+        <a href="index.html" class="py-2">Home</a>
+        <a href="product.html" class="py-2">Product</a>
+        <a href="about.html" class="py-2">About</a>
+        <a href="contact.html" class="py-2">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-28 max-w-3xl mx-auto px-5">
+    <section class="bg-white rounded-xl p-5 shadow">
+      <h1 class="text-2xl font-bold">Product</h1>
+      <p class="mt-2 text-slate-600">Everything Sparrow offers today and the future roadmap (card → wearable).</p>
+
+      <!-- Card product -->
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-4 border rounded-lg">
+          <h3 class="font-semibold">Sparrow Card</h3>
+          <p class="mt-2 text-sm text-slate-600">A parent-managed card issued with a partner bank. Instant top-ups, category blocks, notifications, and spending limits.</p>
+          <ul class="mt-3 text-sm space-y-2 text-slate-600">
+            <li>• Category-based blocking (MCC)</li>
+            <li>• Instant parental notifications</li>
+            <li>• Temporary allowances & rewards</li>
+          </ul>
+        </div>
+
+        <div class="p-4 border rounded-lg">
+          <h3 class="font-semibold">Sparrow Wearable (roadmap)</h3>
+          <p class="mt-2 text-sm text-slate-600">A secure hand-wear device for kids — harder to lose, harder to lend, and designed for safe payments.</p>
+          <ul class="mt-3 text-sm space-y-2 text-slate-600">
+            <li>• Tamper-resistant design</li>
+            <li>• Family pairing via app</li>
+            <li>• Item-level safety features (future)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- How it works -->
+      <div class="mt-6">
+        <h4 class="font-semibold">How it works (simple)</h4>
+        <ol class="mt-3 list-decimal ml-5 text-slate-600 space-y-2">
+          <li>Parent links their bank card in Sparrow app.</li>
+          <li>Parent sets spending rules & top-up schedule.</li>
+          <li>Child uses Sparrow card/wearable. Parent receives transaction alerts — can block or allow as needed.</li>
+        </ol>
+      </div>
+
+      <!-- CTA -->
+      <div class="mt-6 flex gap-3">
+        <a href="contact.html" class="px-4 py-2 rounded bg-blue-600 text-white">Request partnership info</a>
+        <a href="index.html" class="px-4 py-2 rounded border">Back to home</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-8 border-t bg-white">
+    <div class="max-w-3xl mx-auto p-5 text-sm text-slate-600 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <img src="./sparrow.jpg" alt="Sparrow Logo" class="h-8 w-auto rounded-sm"/>
+        <span class="font-medium">Sparrow</span>
+      </div>
+      <div>© <span id="year2"></span> Sparrow</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('menuBtn2').addEventListener('click', ()=> {
+      document.getElementById('mobileMenu2').classList.toggle('hidden');
+    });
+    document.getElementById('year2').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
